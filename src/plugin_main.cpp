@@ -2,6 +2,7 @@
 #include <warbfuncs.h>
 
 #include <windows.h>
+#include <dinput.h>
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -34,15 +35,26 @@ bool CanRun(Window window) {
                      wb::IsWindowOpen(Window::Tactical));
 }
 
+Keys ReadKeys() {
+    return {wb::IsKeyDown(DIK_SPACE), wb::IsKeyDown(DIK_LCONTROL) || wb::IsKeyDown(DIK_RCONTROL)};
+}
+
 void __attribute__((thiscall)) UpdateMap(wb::Game* game, float dt) {
     mapTicked = true;
     if (!game) return;
-    if (game == campaign && CanRun(static_cast<Window>(wb::GetTopWindowType()))) {
+    const auto window = static_cast<Window>(wb::GetTopWindowType());
+    if (game == campaign && CanRun(window)) {
         if (clockState.paused) {
             wb::Field<float>(game, wb::addr::game_off::kTimeMultiplier) = 0.f;
             return;
         }
-        wb::Field<uint8_t>(game, wb::addr::game_off::kPaused) = 0;
+        using namespace wb::addr::game_off;
+        wb::Field<uint8_t>(game, kPaused) = 0;
+        if (!warbfuncs::ui::IsTypingInTextBox()) {
+            const bool resting = wb::Field<uint8_t>(game, kEnableMainPartyCheck) ||
+                                 wb::Field<float>(game, kRestPeriod) > 0.f;
+            dt = MapDelta(dt, window, ReadKeys(), resting);
+        }
     }
     mapHook.Original<UpdateMapFn>()(game, dt);
 }
@@ -51,18 +63,18 @@ void OnFrame(wb::Game* game, int topWin, float dt) {
     const auto window = static_cast<Window>(topWin);
     const bool ticked = mapTicked;
     mapTicked = false;
-    const bool down = wb::IsKeyDown(wb::kDikSpace);
+    const auto keys = ReadKeys();
     if (window == Window::Initial || window == Window::Loading ||
         window == Window::Starting || !Active(game)) {
         visitedMap = false;
         campaign = nullptr;
-        clockState = {false, down};
+        clockState = {false, keys.space};
         return;
     }
     if (campaign != game) {
         visitedMap = false;
         campaign = game;
-        clockState = {false, down};
+        clockState = {false, keys.space};
         LOG_INFO("RT", "campaign loaded");
     }
 
@@ -72,7 +84,7 @@ void OnFrame(wb::Game* game, int topWin, float dt) {
 
     // space is still jump in a scene, even with notes open on top.
     const bool running = CanRun(window);
-    if (clockState.Input(down, running && !warbfuncs::ui::IsTypingInTextBox())) {
+    if (clockState.Input(keys, running && !warbfuncs::ui::IsTypingInTextBox())) {
         wb::DisplayHudMessage(clockState.paused ? "[RT] Paused" : "[RT] Running",
                               clockState.paused ? 0xFFFFD060u : 0xFF80FF80u);
     }

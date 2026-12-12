@@ -2,6 +2,8 @@
 
 A single-player plugin for Mount & Blade: Warband 1.174. Stop your party on the campaign map and the world keeps moving. Press **Space** to pause, then press it again to resume.
 
+Hold **Ctrl + Space** on the campaign map to run time at 10× speed. Either Ctrl key works. Release either key to return to normal speed. If you paused with Space, the shortcut leaves the game paused. It does not speed up menus or stack with the game's rest timer.
+
 Time can also pass while you check inventory, troops, quests, character stats, notes or the game log, and in campaign menus and conversations. Other parties can reach you while you're sorting loot. Pause first if you need a moment.
 
 The plugin leaves battles and 3D scenes alone. Space still jumps there. Loading a campaign resets manual pause.
@@ -22,7 +24,7 @@ The plugin writes `realtime_campaign.log` next to the game executable. Check for
 
 ## Test coverage
 
-On GOG and Steam, a test build loaded a copy of a Native save and checked the campaign clock on the map, in inventory and after returning to the map. The test simulated Space presses. It checked that the clock stopped while paused and advanced after resuming. Other menus, encounters during menus, battles and long campaigns need more playtesting.
+On GOG and Steam, a test build loaded a copy of a Native save and checked the campaign clock on the map, in inventory and after returning to the map. The test simulated Space, left Ctrl + Space and right Ctrl + Space. It measured normal speed, 10× speed on the map and zero progress while paused. It also checked that releasing Ctrl first did not toggle pause. Other menus, encounters during menus, battles and long campaigns need more playtesting.
 
 ## Build
 
