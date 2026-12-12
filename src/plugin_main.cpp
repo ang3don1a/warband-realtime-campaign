@@ -1,5 +1,5 @@
 #include "clock.h"
-#include "wbsdk/sdk.h"
+#include <warbfuncs.h>
 
 #include <windows.h>
 #include <algorithm>
@@ -11,13 +11,13 @@ namespace {
 
 using namespace realtime;
 using UpdateMapFn = void(__attribute__((thiscall))*)(wb::Game*, float);
-using wbsdk::Memory;
+using warbfuncs::Memory;
 
 Clock clockState;
 wb::Game* campaign = nullptr;
 bool mapTicked = false;
 bool visitedMap = false;
-wbsdk::TrampolineHook mapHook;
+warbfuncs::TrampolineHook mapHook;
 
 const std::vector<uint8_t> spaceWait{0x74, 0x5C};
 const std::vector<uint8_t> skipWait{0xEB, 0x5C};
@@ -72,7 +72,7 @@ void OnFrame(wb::Game* game, int topWin, float dt) {
 
     // space is still jump in a scene, even with notes open on top.
     const bool running = CanRun(window);
-    if (clockState.Input(down, running && !wbsdk::ui::IsTypingInTextBox())) {
+    if (clockState.Input(down, running && !warbfuncs::ui::IsTypingInTextBox())) {
         wb::DisplayHudMessage(clockState.paused ? "[RT] Paused" : "[RT] Running",
                               clockState.paused ? 0xFFFFD060u : 0xFF80FF80u);
     }
@@ -111,7 +111,7 @@ bool Install() {
         Memory::PatchBytes(kPatchMapWinSpaceWait, skipWait, spaceWait);
         return false;
     }
-    wbsdk::OnFrameTick(OnFrame);
+    warbfuncs::OnFrameTick(OnFrame);
     LOG_INFO("RT", "ready");
     return true;
 }
@@ -128,17 +128,17 @@ void Uninstall() {
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(instance);
-        wbsdk::InitOptions opts;
+        warbfuncs::InitOptions opts;
         opts.logFileName = "realtime_campaign.log";
         opts.installMainMenuHook = false;
-        if (!wbsdk::Init(opts)) return FALSE;
+        if (!warbfuncs::Init(opts)) return FALSE;
         if (!Install()) {
-            wbsdk::Shutdown();
+            warbfuncs::Shutdown();
             return FALSE;
         }
     } else if (reason == DLL_PROCESS_DETACH) {
         Uninstall();
-        wbsdk::Shutdown();
+        warbfuncs::Shutdown();
     }
     return TRUE;
 }

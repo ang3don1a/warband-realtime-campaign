@@ -7,7 +7,7 @@ if not exist "%game%" (
     pause
     exit /b 1
 )
-"%~dp0build\WarbandSdkLoader.exe" --exe "%game%" --dll "%~dp0build\RealTimeCampaign.dll"
+"%~dp0build\WarbfuncsLoader.exe" --exe "%game%" --dll "%~dp0build\RealTimeCampaign.dll"
 if errorlevel 1 (
     echo Launch failed. Check realtime_campaign.log in the game folder.
     pause

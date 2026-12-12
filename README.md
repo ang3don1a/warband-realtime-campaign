@@ -26,15 +26,15 @@ On GOG and Steam, a test build loaded a copy of a Native save and checked the ca
 
 ## Build
 
-Use [Warband SDK](https://github.com/ang3don1a/warband-sdk) and LLVM-MinGW with the i686 target. The script expects the SDK checkout next to this repo. You can pass a different folder with `-SdkDir`.
+Use [Warbfuncs](https://github.com/ang3don1a/warbfuncs) and LLVM-MinGW with the i686 target. The script expects the SDK checkout next to this repo. You can pass a different folder with `-SdkDir`.
 
 ```powershell
-$env:WBSDK_TOOLCHAIN = 'C:\tools\llvm-mingw\bin'
-..\warband-sdk\build.ps1
+$env:WARBFUNCS_TOOLCHAIN = 'C:\tools\llvm-mingw\bin'
+..\warbfuncs\build.ps1
 .\build.ps1 -Test
 ```
 
-This builds `build\RealTimeCampaign.dll`, copies the SDK loader and runs the clock and input checks. The player zip includes both binaries. No development tools are needed to play.
+This builds `build\RealTimeCampaign.dll`, copies `WarbfuncsLoader.exe` and runs the clock and input checks. The player zip includes both binaries. No development tools are needed to play.
 
 ## License
 
