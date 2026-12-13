@@ -20,11 +20,17 @@ Use a stock Windows installation of Warband 1.174, GOG or Steam. For Steam, star
 .\Play.cmd 'C:\Games\Warband\mb_warband.exe'
 ```
 
-The plugin writes `realtime_campaign.log` next to the game executable. Check for `[RT] ready` and `campaign loaded`. The game folder needs to be writable. The loader starts a new process. Launch Warband normally to play without the plugin.
+The loader starts a new process. Launch Warband normally to play without the plugin.
+
+## Checking the clock
+
+The plugin adds no pause messages to the HUD. It records window changes and manual pauses in `realtime_campaign.log` beside the game executable, or in `%LOCALAPPDATA%\Warbfuncs` if that folder is read-only. Look for `[RT] ready` and `campaign loaded`.
+
+Compare `hours` when you enter inventory (`window=7`) and return to the map (`window=6`). This is the total number of campaign hours. In Native, one real minute at normal speed is about 15 game hours. `active` means the window allows the clock to run. `paused` is the manual pause flag. Copy the log before relaunching if you want to report a problem.
 
 ## Test coverage
 
-On GOG and Steam, a test build loaded a copy of a Native save and checked the campaign clock on the map, in inventory and after returning to the map. The test simulated Space, left Ctrl + Space and right Ctrl + Space. It measured normal speed, 10× speed on the map and zero progress while paused. It also checked that releasing Ctrl first did not toggle pause. Other menus, encounters during menus, battles and long campaigns need more playtesting.
+On GOG and Steam, a test build loaded a copy of a Native save and checked the campaign clock on the map, in inventory and after returning to the map. The test simulated Space, left Ctrl + Space and right Ctrl + Space. It measured normal speed, 10× speed on the map and zero progress while paused. It also checked that releasing Ctrl first did not toggle pause. On Steam, a 105-second inventory test advanced the campaign by 26.15 hours and crossed midnight. The new date was visible back on the map. Other menus, encounters during menus, battles and long campaigns need more playtesting.
 
 ## Build
 

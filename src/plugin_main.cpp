@@ -18,6 +18,7 @@ Clock clockState;
 wb::Game* campaign = nullptr;
 bool mapTicked = false;
 bool visitedMap = false;
+int lastWindow = -1;
 warbfuncs::TrampolineHook mapHook;
 
 const std::vector<uint8_t> spaceWait{0x74, 0x5C};
@@ -74,6 +75,7 @@ void OnFrame(wb::Game* game, int topWin, float dt) {
     if (campaign != game) {
         visitedMap = false;
         campaign = game;
+        lastWindow = -1;
         clockState = {false, keys.space};
         LOG_INFO("RT", "campaign loaded");
     }
@@ -84,9 +86,13 @@ void OnFrame(wb::Game* game, int topWin, float dt) {
 
     // space is still jump in a scene, even with notes open on top.
     const bool running = CanRun(window);
-    if (clockState.Input(keys, running && !warbfuncs::ui::IsTypingInTextBox())) {
-        wb::DisplayHudMessage(clockState.paused ? "[RT] Paused" : "[RT] Running",
-                              clockState.paused ? 0xFFFFD060u : 0xFF80FF80u);
+    const bool toggled = clockState.Input(keys, running && !warbfuncs::ui::IsTypingInTextBox());
+    if (topWin != lastWindow || toggled) {
+        lastWindow = topWin;
+        using namespace wb::addr::game_off;
+        LOG_DEBUG("RT", "window=%d hours=%.3f day=%d hour=%d active=%d paused=%d",
+                  topWin, wb::GetCampaignHours(game), wb::Field<int>(game, kDay),
+                  wb::Field<int>(game, kHour) % 24, running, clockState.paused);
     }
     if (!running) return;
 
