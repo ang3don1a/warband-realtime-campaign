@@ -1,6 +1,12 @@
 # RealTimeCampaign
 
-A single-player plugin for Mount & Blade: Warband 1.174. Stop your party on the campaign map and the world keeps moving. Press **Space** to pause, then press it again to resume.
+Stop your party on the campaign map and the world keeps moving. RealTimeCampaign is a single-player plugin for Mount & Blade: Warband 1.174 on Windows.
+
+**[Download the Windows ZIP](https://github.com/ang3don1a/warband-realtime-campaign/releases/download/v0.1.0-alpha/warband-realtime-campaign-0.1.0-alpha-win32.zip)** · [Release notes and SHA-256](https://github.com/ang3don1a/warband-realtime-campaign/releases/tag/v0.1.0-alpha)
+
+## Controls
+
+Press **Space** to pause, then press it again to resume.
 
 Hold **Ctrl + Space** on the campaign map to run time at 10× speed. Either Ctrl key works. Release either key to return to normal speed. If you paused with Space, the shortcut leaves the game paused. It does not speed up menus or stack with the game's rest timer.
 
@@ -12,7 +18,7 @@ The plugin leaves battles and 3D scenes alone. Space still jumps there. Loading 
 
 Use a stock Windows installation of Warband 1.174, GOG or Steam. For Steam, start the client first. This is an alpha. Keep a separate save for testing.
 
-1. Extract the release zip into its own folder. Keep `Play.cmd` next to the `build` folder.
+1. Extract the Windows ZIP into its own folder. Keep `Play.cmd` next to the `build` folder. The GitHub source archives omit the loader and plugin.
 2. Drag your game's `mb_warband.exe` onto `Play.cmd`. You can also run the command below from the extracted folder.
 3. Pick Native, load a campaign and stop on the map. Try Space twice, then open inventory and repeat.
 
@@ -20,7 +26,7 @@ Use a stock Windows installation of Warband 1.174, GOG or Steam. For Steam, star
 .\Play.cmd 'C:\Games\Warband\mb_warband.exe'
 ```
 
-The loader starts a new process. Launch Warband normally to play without the plugin.
+The loader starts a new game process. Launch Warband normally to play without the plugin. To uninstall, close the game and delete the extracted folder.
 
 ## Checking the clock
 
@@ -34,7 +40,9 @@ On GOG and Steam, a test build loaded a copy of a Native save and checked the ca
 
 ## Build
 
-Use [Warbfuncs](https://github.com/ang3don1a/warbfuncs) and LLVM-MinGW with the i686 target. The script expects the SDK checkout next to this repo. You can pass a different folder with `-SdkDir`.
+Building from source requires Warbfuncs, a separate SDK that is currently private. The Windows ZIP includes everything players need.
+
+If you have SDK access, place its `warbfuncs` folder next to this repository and use LLVM-MinGW with the i686 target. Pass `-SdkDir` to use a different location.
 
 ```powershell
 $env:WARBFUNCS_TOOLCHAIN = 'C:\tools\llvm-mingw\bin'
