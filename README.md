@@ -30,7 +30,7 @@ The loader starts a new game process. Launch Warband normally to play without th
 
 ## Checking the clock
 
-The plugin adds no pause messages to the HUD. It records window changes and manual pauses in `realtime_campaign.log` beside the game executable, or in `%LOCALAPPDATA%\Warbfuncs` if that folder is read-only. Look for `[RT] ready` and `campaign loaded`.
+The plugin records window changes and manual pauses in `realtime_campaign.log` beside the game executable, or in `%LOCALAPPDATA%\Warbfuncs` if that folder is read-only. Look for `[RT] ready` and `campaign loaded`.
 
 Compare `hours` when you enter inventory (`window=7`) and return to the map (`window=6`). This is the total number of campaign hours. In Native, one real minute at normal speed is about 15 game hours. `active` means the window allows the clock to run. `paused` is the manual pause flag. Copy the log before relaunching if you want to report a problem.
 
