@@ -40,17 +40,16 @@ On GOG and Steam, a test build loaded a copy of a Native save and checked the ca
 
 ## Build
 
-Building from source requires Warbfuncs, a separate SDK that is currently private. The Windows ZIP includes everything players need.
+The player ZIP includes everything you need to play. To build the plugin from source, download the Windows SDK ZIP from [Warbfuncs v0.1.0-alpha](https://github.com/ang3don1a/warbfuncs/releases/tag/v0.1.0-alpha).
 
-If you have SDK access, place its `warbfuncs` folder next to this repository and use LLVM-MinGW with the i686 target. Pass `-SdkDir` to use a different location.
+Extract the `warbfuncs` folder next to this repository. The SDK ZIP includes the compiled library and loader. Use LLVM-MinGW 20261202 (MSVCRT) with the i686 target. Pass `-SdkDir` to use a different SDK location.
 
 ```powershell
 $env:WARBFUNCS_TOOLCHAIN = 'C:\tools\llvm-mingw\bin'
-..\warbfuncs\build.ps1
 .\build.ps1 -Test
 ```
 
-This builds `build\RealTimeCampaign.dll`, copies `WarbfuncsLoader.exe` and runs the clock and input checks. The player zip includes both binaries. No development tools are needed to play.
+This builds `build\RealTimeCampaign.dll`, copies `WarbfuncsLoader.exe` and runs the clock and input checks. If you cloned [Warbfuncs](https://github.com/ang3don1a/warbfuncs) from source, run `..\warbfuncs\build.ps1` first.
 
 ## License
 
